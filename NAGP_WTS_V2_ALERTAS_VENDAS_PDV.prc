@@ -8,8 +8,15 @@ CREATE OR REPLACE PROCEDURE NAGP_WTS_V2_ALERTAS_VENDAS_PDV (
     vsText CLOB;
     vsURL  VARCHAR2(32767);
     vnQtd  NUMBER := 0;
+    vValorDia VARCHAR2(1000);
+    vValorBI  VARCHAR2(1000);
+    vDta VARCHAR2(100);
 
 BEGIN
+  
+    SELECT TO_CHAR(SYSDATE, 'HH24') INTO vDta FROM DUAL;
+    
+    IF vDta BETWEEN 7 AND 21 THEN -- Se for entre 7hrs ate 23:59
 
     vsText := '%F0%9F%9A%A8%20*Alerta:%20Atualizacao%20de%20Vendas%20PDV*%0A%0A';
 
@@ -68,6 +75,8 @@ BEGIN
 
         vnLixo := UTL_HTTP.REQUEST(vsURL);
 
+    END IF;
+    
     END IF;
 
 END NAGP_WTS_V2_ALERTAS_VENDAS_PDV;
